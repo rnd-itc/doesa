@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماذا يفعل أبي/أمي الآن؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --t:#0ab5aa;--td:#047a75;
+  --p:#e8559a;--pd:#a0185c;
+  --tk:#93c5fd;--kd:#1e3a5f;
+  --bg1:#e8f7f6;--bg2:#f5eaf7;
+  --paper:#ffffff;--border:#b2e4e0;
+  --ink:#0a1f1e;--ink2:#1a3434;--ink3:#5a8888;
+}
+html,body{min-height:100vh;background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);color:var(--ink);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+
+.sc{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1;padding-bottom:52px}
+.sc.on{display:flex}
+
+/* الغلاف */
+.cover{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,var(--kd) 0%,#0d4a60 45%,var(--td) 100%)}
+.cv-stars{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(1.5px 1.5px at 8% 12%,rgba(255,255,255,.7) 0%,transparent 100%),
+    radial-gradient(2px 2px at 22% 38%,rgba(147,197,253,.8) 0%,transparent 100%),
+    radial-gradient(1px 1px at 38% 18%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(2px 2px at 55% 72%,rgba(232,85,154,.6) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 25%,rgba(255,255,255,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 82% 55%,rgba(147,197,253,.5) 0%,transparent 100%),
+    radial-gradient(2px 2px at 90% 80%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 65%,rgba(10,181,170,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 48% 88%,rgba(255,255,255,.35) 0%,transparent 100%),
+    radial-gradient(2px 2px at 65% 10%,rgba(232,85,154,.5) 0%,transparent 100%)}
+.cv-top{padding:44px 26px 0;position:relative;z-index:1}
+.cv-org{font-size:.78rem;font-weight:700;color:rgba(147,197,253,.55);letter-spacing:.14em}
+.cv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 26px;position:relative;z-index:1}
+.cv-bubble{font-size:5rem;margin-bottom:16px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.25))}
+.cv-h1{font-family:'Cairo',sans-serif;font-size:min(9vw,48px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:10px}
+.cv-h1 em{color:var(--tk);font-style:normal;display:block}
+.cv-sub{font-size:1.15rem;color:rgba(255,255,255,.68);line-height:1.85;margin-bottom:32px;max-width:300px}
+.cv-bot{padding:0 26px 52px;position:relative;z-index:1}
+
+.parent-pick{display:flex;gap:12px;margin-bottom:20px}
+.pp-btn{flex:1;padding:18px 12px;border-radius:20px;border:2.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);cursor:pointer;text-align:center;transition:all .2s;backdrop-filter:blur(4px)}
+.pp-btn:active{transform:scale(.97)}
+.pp-btn.sel{border-color:var(--tk);background:rgba(147,197,253,.15)}
+.pp-ico{font-size:2.2rem;display:block;margin-bottom:6px}
+.pp-n{font-size:1.1rem;font-weight:700;color:#fff}
+.pp-btn.sel .pp-n{color:var(--tk)}
+
+.btn{display:flex;align-items:center;justify-content:center;padding:18px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:700;width:100%;transition:transform .12s,box-shadow .18s;letter-spacing:.02em}
+.btn:active{transform:scale(.97)}
+.btn-t{background:linear-gradient(135deg,var(--t),var(--td));color:#fff;box-shadow:0 6px 24px rgba(10,181,170,.35)}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 6px 24px rgba(232,85,154,.32)}
+.btn-kd{background:var(--kd);color:#fff;box-shadow:0 6px 22px rgba(30,58,95,.28)}
+.btn-ghost{background:transparent;color:var(--td);border:2px solid var(--border)}
+
+.nav{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;background:rgba(232,247,246,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border)}
+.nav-back{background:none;border:none;color:var(--ink3);font-family:'Cairo',sans-serif;font-size:1rem;cursor:pointer}
+.nav-step{font-size:.88rem;font-weight:700;color:var(--t)}
+
+.prog{display:flex;gap:6px;padding:0 22px 14px}
+.pd{flex:1;height:5px;border-radius:50px;background:var(--border);transition:all .35s}
+.pd.done{background:var(--td)}.pd.cur{background:var(--p)}
+
+.lbl{font-size:.9rem;font-weight:700;color:var(--t);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.h2{font-family:'Cairo',sans-serif;font-size:2.3rem;font-weight:800;color:var(--kd);margin-bottom:10px;line-height:1.2}
+.body{font-size:1.2rem;line-height:1.9;color:var(--ink2);margin-bottom:14px}
+.pad{padding:24px 22px 0}
+
+.mood-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;justify-content:center}
+.mood-btn{padding:12px 18px;border-radius:50px;border:2px solid var(--border);background:var(--paper);font-size:1.05rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .2s;display:flex;align-items:center;gap:6px}
+.mood-btn.sel{border-color:var(--p);background:rgba(232,85,154,.1);color:var(--pd)}
+.mood-btn:active{transform:scale(.97)}
+
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px;margin-bottom:16px}
+.act-card{background:var(--paper);border:2.5px solid var(--border);border-radius:20px;padding:20px 14px;cursor:pointer;text-align:center;transition:all .22s;box-shadow:0 2px 12px rgba(10,181,170,.07)}
+.act-card:active{transform:scale(.97)}
+.act-card.sel{border-color:var(--t);background:rgba(10,181,170,.08);box-shadow:0 4px 18px rgba(10,181,170,.18)}
+.ac-ico{font-size:2.4rem;margin-bottom:8px;display:block}
+.ac-n{font-size:1.05rem;font-weight:700;color:var(--kd);display:block;margin-bottom:3px;line-height:1.35}
+.act-card.sel .ac-n{color:var(--td)}
+.ac-d{font-size:.88rem;color:var(--ink3);line-height:1.45;display:block}
+
+.scene-box{margin:0 22px 16px;border-radius:24px;background:linear-gradient(140deg,var(--kd) 0%,#0d4a60 100%);padding:28px 24px;position:relative;overflow:hidden;box-shadow:0 6px 28px rgba(30,58,95,.22)}
+.sb-glow{position:absolute;top:-30px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(10,181,170,.2) 0%,transparent 65%)}
+.sb-glow2{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(232,85,154,.15) 0%,transparent 65%)}
+.sb-emoji{font-size:4rem;text-align:center;display:block;margin-bottom:12px;position:relative;z-index:1}
+.sb-lbl{font-size:.78rem;font-weight:700;color:rgba(147,197,253,.55);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1}
+.sb-text{font-family:'Cairo',sans-serif;font-size:1.4rem;color:#fff;line-height:1.85;position:relative;z-index:1}
+.sb-text strong{color:var(--tk);font-weight:800}
+
+.msg-card{margin:0 22px 14px;border-radius:20px;background:var(--paper);border:2px solid var(--border);padding:20px;box-shadow:0 2px 14px rgba(10,181,170,.08)}
+.mc-lbl{font-size:.78rem;font-weight:700;color:var(--p);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.mc-text{font-family:'Cairo',sans-serif;font-size:1.2rem;line-height:1.85;color:var(--kd)}
+textarea.mc-inp{width:100%;background:rgba(232,247,246,.5);border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;font-family:'Cairo',sans-serif;font-size:1.15rem;color:var(--ink);resize:none;line-height:1.7;transition:border-color .2s;margin-top:8px}
+textarea.mc-inp:focus{outline:none;border-color:var(--t)}
+textarea.mc-inp::placeholder{color:var(--ink3)}
+
+.send-card{margin:0 22px;border-radius:24px;background:linear-gradient(140deg,var(--pd) 0%,var(--kd) 100%);padding:28px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 28px rgba(160,24,92,.22)}
+.send-card::before{content:'';position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.15) 0%,transparent 65%)}
+.send-card>*{position:relative;z-index:1}
+.sk-emoji{font-size:3.5rem;display:block;margin-bottom:12px}
+.sk-title{font-family:'Cairo',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:8px}
+.sk-sub{font-size:1.05rem;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:20px}
+.sk-msg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px;margin-bottom:18px}
+.sk-msg-text{font-family:'Cairo',sans-serif;font-size:1.1rem;color:rgba(255,255,255,.9);line-height:1.8;min-height:28px}
+.share-btn{padding:16px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3);width:100%;margin-bottom:10px;transition:all .2s}
+.share-btn:active{transform:scale(.97)}
+
+.hotline{margin:20px 22px 0;background:var(--paper);border-radius:16px;padding:18px;text-align:center;box-shadow:0 2px 14px rgba(10,181,170,.1)}
+.hl-n{font-family:'Cairo',sans-serif;font-size:2.6rem;font-weight:700;color:var(--t);letter-spacing:.05em}
+.hl-s{font-size:.9rem;color:var(--ink3);margin-top:4px}
+
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.u{animation:up .5s ease both}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bounce{animation:bounce 2s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<!-- الغلاف -->
+<div id="s0" class="sc on">
+<div class="cover">
+  <div class="cv-stars"></div>
+  <div class="cv-top"><div class="cv-org">الائتلاف الإسرائيلي للصدمات</div></div>
+  <div class="cv-mid">
+    <div class="cv-bubble bounce">🪖</div>
+    <h1 class="cv-h1 u">ماذا يفعل<em>أبي/أمي الآن؟</em></h1>
+    <p class="cv-sub u">لعبة خيال تربط — لأنهم حتى حين يكونون بعيدين، ما زالوا معنا.</p>
+    <div class="parent-pick u" id="parent-pick">
+      <div class="pp-btn" onclick="pickParent(this,'أبي')"><span class="pp-ico">👨‍✈️</span><span class="pp-n">أبي</span></div>
+      <div class="pp-btn" onclick="pickParent(this,'أمي')"><span class="pp-ico">👩‍✈️</span><span class="pp-n">أمي</span></div>
+    </div>
+  </div>
+  <div class="cv-bot">
+    <button class="btn btn-t u" id="start-btn" onclick="go(1)" style="opacity:.5;pointer-events:none">هيا نلعب ◀</button>
+  </div>
+</div>
+</div>
+
+<!-- خطوة 1: المشاعر -->
+<div id="s1" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(0)">رجوع ←</button><span class="nav-step">1 / 3</span></div>
+  <div class="prog" id="pg1"></div>
+  <div class="pad">
+    <div class="lbl">الخطوة الأولى</div>
+    <div class="h2">كيف نشعر<br>الآن؟</div>
+    <p class="body">قبل التخيل — كيف تشعر/ين بسبب غيابهم؟</p>
+  </div>
+  <div class="mood-row" id="mood-row">
+    <div class="mood-btn" onclick="pickMood(this,'مشتاق/ة')">💙 مشتاق/ة</div>
+    <div class="mood-btn" onclick="pickMood(this,'قلقان/ة')">😟 قلقان/ة</div>
+    <div class="mood-btn" onclick="pickMood(this,'فخور/ة')">⭐ فخور/ة</div>
+    <div class="mood-btn" onclick="pickMood(this,'أفتقده/ها')">🤍 أفتقده/ها</div>
+    <div class="mood-btn" onclick="pickMood(this,'بخير')">😊 بخير</div>
+    <div class="mood-btn" onclick="pickMood(this,'غاضب/ة')">😠 غاضب/ة</div>
+  </div>
+  <div id="mood-resp" style="display:none">
+    <div class="msg-card">
+      <div class="mc-lbl">هذا طبيعي تماماً</div>
+      <div class="mc-text" id="mood-msg"></div>
+    </div>
+    <div style="padding:0 22px"><button class="btn btn-t" onclick="go(2)">هيا نتخيل ◀</button></div>
+  </div>
+</div>
+
+<!-- خطوة 2: ماذا يفعل -->
+<div id="s2" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(1)">رجوع ←</button><span class="nav-step">2 / 3</span></div>
+  <div class="prog" id="pg2"></div>
+  <div class="pad">
+    <div class="lbl">الخطوة الثانية — خيال</div>
+    <div class="h2" id="act-title">ماذا يفعل أبي الآن؟</div>
+    <p class="body">اختر/ي ما يفعله/تفعله في هذه اللحظة:</p>
+  </div>
+  <div class="act-grid" id="act-grid"></div>
+  <div id="act-resp" style="display:none">
+    <div class="scene-box">
+      <div class="sb-glow"></div><div class="sb-glow2"></div>
+      <span class="sb-emoji" id="scene-emoji"></span>
+      <div class="sb-lbl">خيالك</div>
+      <div class="sb-text" id="scene-text"></div>
+    </div>
+    <div style="padding:0 22px"><button class="btn btn-p" onclick="go(3)">نكمل ◀</button></div>
+  </div>
+</div>
+
+<!-- خطوة 3: الرسالة -->
+<div id="s3" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(2)">رجوع ←</button><span class="nav-step">3 / 3</span></div>
+  <div class="prog" id="pg3"></div>
+  <div class="pad" style="margin-bottom:16px">
+    <div class="lbl">الخطوة الثالثة — التواصل</div>
+    <div class="h2">نرسل رسالة!</div>
+    <p class="body">اكتب/ي رسالة قصيرة لـ<span id="msg-parent">أبي</span> — ماذا ستقول/ين له/لها الآن؟</p>
+  </div>
+  <div class="msg-card">
+    <div class="mc-lbl">رسالتي</div>
+    <textarea class="mc-inp" rows="4" id="msg-text" placeholder="أبي/أمي، أفكر فيك..."></textarea>
+  </div>
+  <div style="padding:0 22px"><button class="btn btn-kd" onclick="buildSend()">إرسال! ◀</button></div>
+</div>
+
+<!-- النهاية -->
+<div id="s4" class="sc">
+  <div style="height:20px"></div>
+  <div class="send-card">
+    <span class="sk-emoji bounce">💌</span>
+    <div class="sk-title">الرسالة في طريقها!</div>
+    <p class="sk-sub">خيالك ربطك بهم — حتى من بعيد.</p>
+    <div class="sk-msg"><div class="sk-msg-text" id="final-msg"></div></div>
+    <button class="share-btn" onclick="doShare()">📲 أرسل/ي لأمي/أبي</button>
+    <button class="share-btn" onclick="go(0)" style="background:rgba(255,255,255,.07)">↺ لعبة أخرى</button>
+  </div>
+  <div class="hotline">
+    <div class="hl-n">israeltraumacoalition.org</div>
+    <div class="hl-s">الائتلاف الإسرائيلي للصدمات</div>
+  </div>
+</div>
+
+<script>
+var TOTAL=3, selParent='أبي', selMood='', selAct=null;
+
+var MOODS={
+  'مشتاق/ة':'الشوق علامة على الحب — وهذا جميل جداً. هم يشتاقون إليك أيضاً.',
+  'قلقان/ة':'القلق علامة على أنك تهتم. هم ماهرون ويعرفون كيف يحمون أنفسهم.',
+  'فخور/ة':'الفخر شعور قوي وجميل — يمكنك أن تفخر/ي بهم!',
+  'أفتقده/ها':'حين يُفتقد شخص ما — هذا يعني أنه مهم. وهذا صحيح.',
+  'بخير':'بخير مقبول تماماً — كل شعور طبيعي.',
+  'غاضب/ة':'الغضب مقبول. أحياناً يصعب أنهم ليسوا هنا. يمكن الغضب مع الحب.'
+};
+
+var ACTS=[
+  {ico:'🤝',n:'يدعم/تدعم الرفاق',d:'يساعد/تساعد من يحتاج',
+   scene:'💪',txt:'<strong>%%% يدعم/تدعم الرفاق</strong> الذين يحتاجون مساعدة. مثلما تدعمنا — يدعم/تدعم الآخرين.'},
+  {ico:'🍳',n:'يأكل/تأكل مع الآخرين',d:'وجبة مع فريقه/فريقها',
+   scene:'🥘',txt:'<strong>%%% يتناول/تتناول وجبة</strong> مع الفريق. ليس/ليست وحيداً/ة — هناك أصدقاء يهتمون.'},
+  {ico:'📞',n:'يتحدث/تتحدث بالهاتف',d:'ربما معنا قريباً!',
+   scene:'📱',txt:'<strong>%%% يمسك/تمسك الهاتف</strong> ويفكر/تفكر متى يستطيع/تستطيع الاتصال. ربما قريباً!'},
+  {ico:'😴',n:'يرتاح/ترتاح قليلاً',d:'الجسم القوي يحتاج راحة',
+   scene:'🌙',txt:'<strong>%%% يستريح/تستريح</strong> ليكون/تكون قوياً/ة. مثلما تنامون في الليل — يحتاج/تحتاج الراحة أيضاً.'},
+  {ico:'🌅',n:'ينظر/تنظر للنجوم',d:'ربما نفس القمر الذي نراه',
+   scene:'⭐',txt:'<strong>%%%</strong> ينظر/تنظر إلى السماء — ربما نفس القمر الذي تراه/ترينه الآن. معاً تحت نفس السماء.'},
+  {ico:'🦁',n:'يحمينا/تحمينا',d:'هذا ما يفعله/تفعله',
+   scene:'🛡️',txt:'<strong>%%%</strong> يحمي/تحمي. هذه مهمته/مهمتها — وأنت فخور/ة به/بها.'}
+];
+
+function setProg(id,cur){
+  var el=document.getElementById('pg'+id);if(!el)return;
+  var h='';for(var i=0;i<TOTAL;i++) h+='<div class="pd'+(i<cur?' done':i===cur?' cur':'')+'" ></div>';
+  el.innerHTML=h;
+}
+
+function go(n){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  var el=document.getElementById('s'+n);if(el)el.classList.add('on');
+  window.scrollTo(0,0);
+  if(n>=1&&n<=3) setProg(n,n);
+  if(n===1) resetMood();
+  if(n===2) initActs();
+}
+
+function pickParent(el,p){
+  document.querySelectorAll('.pp-btn').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel');selParent=p;
+  var btn=document.getElementById('start-btn');
+  if(btn){btn.style.opacity='1';btn.style.pointerEvents='auto';}
+}
+
+function resetMood(){
+  selMood='';
+  document.querySelectorAll('.mood-btn').forEach(function(b){b.classList.remove('sel');});
+  document.getElementById('mood-resp').style.display='none';
+}
+
+function pickMood(el,m){
+  document.querySelectorAll('.mood-btn').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel');selMood=m;
+  var msg=document.getElementById('mood-msg');
+  if(msg) msg.textContent=MOODS[m]||'كل شعور طبيعي تماماً.';
+  document.getElementById('mood-resp').style.display='block';
+}
+
+function initActs(){
+  var title=document.getElementById('act-title');
+  var ap=document.getElementById('act-parent');
+  var isAba=selParent==='أبي';
+  if(title) title.textContent='ماذا يفعل '+selParent+' الآن؟';
+  if(ap) ap.textContent=selParent;
+  var g=document.getElementById('act-grid');
+  g.innerHTML=ACTS.map(function(a,i){
+    return '<div class="act-card" onclick="pickAct('+i+')">'
+      +'<span class="ac-ico">'+a.ico+'</span>'
+      +'<span class="ac-n">'+a.n+'</span>'
+      +'<span class="ac-d">'+a.d+'</span></div>';
+  }).join('');
+  document.getElementById('act-resp').style.display='none';
+  var mp=document.getElementById('msg-parent');
+  if(mp) mp.textContent=selParent;
+}
+
+function pickAct(i){
+  selAct=i;
+  document.querySelectorAll('.act-card').forEach(function(c,j){c.classList.toggle('sel',j===i);});
+  var a=ACTS[i];
+  var txt=a.txt.replace(/%%%/g,selParent);
+  var em=document.getElementById('scene-emoji'),st=document.getElementById('scene-text');
+  if(em) em.textContent=a.scene;
+  if(st) st.innerHTML=txt;
+  document.getElementById('act-resp').style.display='block';
+  setTimeout(function(){document.getElementById('act-resp').scrollIntoView({behavior:'smooth',block:'start'});},100);
+}
+
+function buildSend(){
+  var txt=(document.getElementById('msg-text').value||'').trim();
+  var fm=document.getElementById('final-msg');
+  if(fm) fm.textContent=txt||(selParent+' العزيز/ة، أفكر فيك وأنتظر عودتك.');
+  go(4);
+}
+
+function doShare(){
+  var txt=document.getElementById('final-msg').textContent;
+  var full='💌 من لعبة "ماذا يفعل '+selParent+' الآن؟"\n\n'+txt+'\n\nنتطلع لرؤيتك قريباً ❤️';
+  if(navigator.share){navigator.share({text:full}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){alert('تم النسخ!');});}
+}
+</script>
+</body>
+</html>
